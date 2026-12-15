@@ -1,0 +1,19 @@
+global:
+  entropy_threshold: 4.5
+  report_format: "markdown"
+
+known_endpoints:
+  - "/api/v1/login"
+  - "/api/v1/user/profile"
+  - "/healthz"
+
+pii_patterns:
+  email: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+  api_key: "(?i)(key|token|auth|secret)[^a-z0-9]([a-z0-9]{32,})"
+  credit_card: "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14})\\b"
+
+ignored_extensions:
+  - ".jpg"
+  - ".css"
+  - ".js"
+  - ".png"
